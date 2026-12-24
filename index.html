@@ -434,6 +434,123 @@
     transform: translate(calc(-50% + 6px), -50%) scale(1.12);
   }
 }
+
+.product-offer-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 14px;
+  margin: 16px 0 20px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  color: #111827;
+}
+
+.offer-img-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #140b09;
+}
+
+.offer-img-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.offer-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: #111827;
+}
+
+.offer-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #4b5563;
+  margin-bottom: 12px;
+}
+
+.offer-stars {
+  color: #f59e0b;
+  letter-spacing: 1px;
+}
+
+.offer-price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.offer-price {
+  font-size: 28px;
+  font-weight: 900;
+  color: #111827;
+}
+
+.offer-mrp {
+  font-size: 18px;
+  color: #9ca3af;
+  text-decoration: line-through;
+  font-weight: 700;
+}
+
+.offer-badge {
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.offer-cod {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #059669;
+  margin-bottom: 14px;
+}
+
+.offer-cod-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.offer-order-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #111827;
+  font-size: 20px;
+  font-weight: 900;
+  background: linear-gradient(270deg, #fbbf24, #f97316, #fb7185, #fbbf24);
+  background-size: 300% 300%;
+  animation: orderBtnGradient 3.2s ease infinite;
+  box-shadow: 0 10px 22px rgba(249, 115, 22, 0.35);
+}
+
+@keyframes orderBtnGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
     
   </style>
 </head>
@@ -587,6 +704,39 @@
     </div>
   </div>
 </section>
+
+<section class="product-offer-card">
+  <div class="offer-img-wrap">
+    <img src="product 1.webp" alt="Horse Capsule - Sex Booster" onerror="this.style.display='none'" />
+  </div>
+
+  <h3 class="offer-title">Horse Capsule - Sex Booster</h3>
+
+  <div class="offer-rating">
+    <span class="offer-stars">★★★★★</span>
+    <span>4.8 · 2,300+ Verified Buyers</span>
+  </div>
+
+  <div class="offer-price-row">
+    <span class="offer-price">₹1499</span>
+    <span class="offer-mrp">₹3499</span>
+    <span class="offer-badge">43% OFF</span>
+  </div>
+
+  <div class="offer-cod">
+    <span class="offer-cod-dot"></span>
+    <span>Cash on Delivery उपलब्ध</span>
+  </div>
+
+  <a class="offer-order-btn" href="#order-form">
+    <span>🛒</span>
+    <span>अभी ऑर्डर करें (Order Now)</span>
+  </a>
+</section>
+
+
+
+    
     
     <!-- Form (Google Sheet + 24hr lock + thanks.html redirect) -->
     <section class="form-box" id="order-form">
