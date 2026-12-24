@@ -1155,6 +1155,103 @@
   color: #1f2937;
 }
     
+.comment-cta-panel {
+  background: #f5ece1;
+  border: 1px solid #eadbc9;
+  border-radius: 20px;
+  padding: 24px 18px;
+  margin: 18px 0 22px;
+  text-align: center;
+  color: #1f2937;
+}
+
+.comment-cta-spark {
+  font-size: 26px;
+  line-height: 1;
+  margin-bottom: 10px;
+  animation: sparkFloat 1.8s ease-in-out infinite;
+}
+
+@keyframes sparkFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.12); }
+}
+
+.comment-cta-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #9a3412;
+  margin: 0 0 12px;
+}
+
+.comment-cta-sub {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 20px;
+  line-height: 1.4;
+}
+
+.comment-brown-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(135deg, #c2410c, #9a3412, #7c2d12);
+  box-shadow: 0 10px 24px rgba(154, 52, 18, 0.32);
+  animation: brownCardPulse 2s ease-in-out infinite;
+}
+
+@keyframes brownCardPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 24px rgba(154, 52, 18, 0.32);
+  }
+  50% {
+    transform: scale(1.018);
+    box-shadow: 0 14px 30px rgba(194, 65, 12, 0.52);
+  }
+}
+
+.comment-phone-icon {
+  font-size: 24px;
+  display: inline-block;
+  animation: brownRing 1.5s ease-in-out infinite;
+}
+
+@keyframes brownRing {
+  0%, 72%, 100% { transform: rotate(0deg); }
+  78% { transform: rotate(-16deg); }
+  84% { transform: rotate(16deg); }
+  90% { transform: rotate(-12deg); }
+  96% { transform: rotate(12deg); }
+}
+
+.comment-btn-text {
+  text-align: left;
+  line-height: 1.25;
+}
+
+.comment-btn-text strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.comment-btn-text span {
+  display: block;
+  font-size: 15px;
+  color: #fed7aa;
+  margin-top: 4px;
+}
+
+    
+
     
   </style>
 </head>
@@ -1718,7 +1815,20 @@
     });
   })();
 </script>
-    
+
+    <section class="comment-cta-panel">
+  <div class="comment-cta-spark" aria-hidden="true">✦</div>
+  <h3 class="comment-cta-title">अपना अनुभव साझा करें</h3>
+  <p class="comment-cta-sub">कमेंट करने के लिए पहले अपना ऑर्डर फोन पर प्लेस करें।</p>
+
+  <a class="comment-brown-btn" href="#order-form">
+    <span class="comment-phone-icon" aria-hidden="true">☎</span>
+    <span class="comment-btn-text">
+      <strong>कमेंट करने के लिए ऑर्डर प्लेस करें</strong>
+      <span>+91 8377089905 पर कॉल करें</span>
+    </span>
+  </a>
+</section>
    
     
     
