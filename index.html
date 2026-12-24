@@ -898,6 +898,142 @@
   opacity: 0.65;
   cursor: not-allowed;
 }
+
+.result-call-wrap {
+  margin: 22px 0 26px;
+}
+
+.result-heading {
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 900;
+  color: #111827;
+  margin: 0 0 14px;
+  letter-spacing: -0.4px;
+}
+
+.result-img-box {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #111827;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.result-img-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bottom-call-card {
+  background: radial-gradient(circle at top, #184d35 0%, #0d2b1d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 22px 16px;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+}
+
+.call-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #86efac;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.call-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: statusPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.45; }
+}
+
+.bottom-call-title {
+  font-size: 24px;
+  font-weight: 900;
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+
+.bottom-call-sub {
+  font-size: 15px;
+  color: #d1fae5;
+  margin: 0 0 18px;
+}
+
+.bottom-call-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 14px;
+  padding: 14px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+  animation: callBtnPulse 1.8s infinite;
+}
+
+@keyframes callBtnPulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+  70% { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.bottom-call-icon {
+  font-size: 24px;
+  display: inline-block;
+  animation: phoneRing 1.4s ease-in-out infinite;
+}
+
+@keyframes phoneRing {
+  0%, 75%, 100% { transform: rotate(0deg); }
+  80% { transform: rotate(-16deg); }
+  85% { transform: rotate(16deg); }
+  90% { transform: rotate(-12deg); }
+  95% { transform: rotate(12deg); }
+}
+
+.bottom-call-text strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.bottom-call-text span {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  opacity: 0.95;
+}
+
+.bottom-call-note {
+  font-size: 14px;
+  color: #bbf7d0;
+  margin: 0;
+}
+
+    
     
   </style>
 </head>
@@ -1190,6 +1326,36 @@
     });
   })();
 </script>
+
+    <section class="result-call-wrap">
+  <h2 class="result-heading">7 Days result-</h2>
+
+  <div class="result-img-box">
+    <img src="result-7days.webp" alt="7 Days Result" onerror="this.style.display='none'" />
+  </div>
+
+  <div class="bottom-call-card">
+    <div class="call-status-pill">
+      <span class="call-status-dot"></span>
+      <span>हम अभी उपलब्ध हैं</span>
+    </div>
+
+    <h3 class="bottom-call-title">कोई सवाल है? हमें कॉल करें</h3>
+    <p class="bottom-call-sub">ऑर्डर करने के लिए अभी कॉल करें</p>
+
+    <a class="bottom-call-btn" href="tel:+918377089905">
+      <span class="bottom-call-icon" aria-hidden="true">📞</span>
+      <span class="bottom-call-text">
+        <strong>अभी कॉल करें</strong>
+        <span>+91 8377089905</span>
+      </span>
+    </a>
+
+    <p class="bottom-call-note">कॉल बिल्कुल फ्री है — अभी बात करें</p>
+  </div>
+</section>
+
+    
     
     <section class="order-form-card" id="order-form">
   <h2 class="order-form-heading">Order Now – Fast Delivery</h2>
