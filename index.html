@@ -3,207 +3,282 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top Banner + Call CTA Section</title>
+  <title>Top Section</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1825154385406836');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1825154385406836&ev=PageView&noscript=1" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <!-- Age Verification Gate -->
+  <script>
+    if (sessionStorage.getItem('apar_age_verified') !== 'true') {
+      window.location.replace('age-verification.html');
+    }
+  </script>
+
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: #ffffff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: #111827;
     }
 
-    .page {
+    .container {
       max-width: 480px;
       margin: 0 auto;
-      padding: 12px 14px 24px;
+      padding: 14px;
     }
 
-    /* 1. Top Banner */
-    .top-banner {
+    /* 1. Top Banner Image */
+    .top-image-box {
       border: 2px solid #eab308;
       border-radius: 10px;
       overflow: hidden;
-      background: #0b0b0d;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      background: #09090b;
     }
-    .top-banner img {
+    .top-image-box img {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 6px;
     }
 
-    /* 2. Intro Text */
-    .intro-text {
-      margin: 18px 2px 18px;
+    /* 2. Text */
+    .hero-copy {
+      margin: 18px 2px;
       font-size: 18px;
       line-height: 1.5;
       font-weight: 500;
       color: #111827;
     }
 
-    /* 3. Dark Green Order / Call Box */
-    .call-box {
-      background: radial-gradient(circle at top, #173b26 0%, #0d2417 100%);
-      border: 1px solid #245437;
+    /* 3. Animated Order / Call Box */
+    .order-box {
+      background: radial-gradient(circle at top, #173b26 0%, #0b2215 100%);
+      border: 1px solid #235336;
       border-radius: 22px;
-      padding: 24px 18px;
+      padding: 24px 16px;
       text-align: center;
       color: #ffffff;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+      margin-bottom: 18px;
     }
 
-    .status-pill {
+    .live-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(74, 222, 128, 0.35);
       color: #bbf7d0;
       font-size: 14px;
       font-weight: 600;
-      padding: 6px 16px;
-      border-radius: 999px;
       margin-bottom: 16px;
     }
-    .status-dot {
+
+    .live-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
       background: #22c55e;
-      animation: dotPulse 1.4s infinite;
+      animation: dotBlink 1.3s infinite;
     }
 
-    .call-heading {
-      margin: 0 0 8px;
-      font-size: 23px;
-      line-height: 1.3;
-      font-weight: 800;
-    }
-    .call-sub {
-      margin: 0 0 18px;
-      font-size: 15px;
-      color: #d1fae5;
-    }
+    .order-title { font-size: 23px; line-height: 1.3; font-weight: 800; margin-bottom: 8px; }
+    .order-sub { font-size: 15px; color: #d1fae5; margin-bottom: 18px; }
 
-    /* Animated Call Button */
-    .call-btn-wrap {
-      position: relative;
-      display: inline-block;
-      width: 100%;
-      max-width: 340px;
-    }
-    .call-btn {
-      position: relative;
+    .call-cta {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 14px;
       width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      border-radius: 999px;
       text-decoration: none;
       color: #ffffff;
       background: linear-gradient(180deg, #27b157 0%, #16803c 100%);
       border: 2px solid #6ee7b7;
-      border-radius: 999px;
-      padding: 12px 20px;
-      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
-      animation: ctaPulse 1.8s infinite;
-    }
-    .call-btn:active {
-      transform: scale(0.98);
+      animation: pulseRing 1.7s infinite;
     }
 
-    .phone-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
+    .call-icon {
+      width: 44px; height: 44px; border-radius: 50%;
       background: rgba(255, 255, 255, 0.18);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-size: 20px;
-    }
-    .btn-texts {
-      text-align: left;
-      line-height: 1.2;
-    }
-    .btn-label {
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .btn-number {
-      font-size: 15px;
-      font-weight: 600;
-      opacity: 0.95;
-      margin-top: 3px;
+      display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+      animation: ringShake 2.2s infinite;
     }
 
-    .call-note {
-      margin: 16px 0 0;
-      font-size: 14px;
-      color: #a7f3d0;
+    .call-text { text-align: left; line-height: 1.2; }
+    .call-text strong { display: block; font-size: 18px; font-weight: 800; }
+    .call-text span { display: block; font-size: 15px; margin-top: 3px; }
+    .order-note { margin-top: 16px; font-size: 14px; color: #a7f3d0; }
+
+    /* Lead / Order Form */
+    .form-box {
+      background: #1a1a1a;
+      border: 2px solid #e68a00;
+      border-radius: 16px;
+      padding: 18px 14px;
+      color: #fff;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+    .form-control {
+      width: 100%; padding: 11px 12px; border-radius: 6px;
+      border: 1px solid #d1d5db; font-size: 14px; color: #111827; background: #fff;
+    }
+    .submit-btn {
+      width: 100%; padding: 13px; border: 0; border-radius: 8px;
+      background: #e68a00; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+    .warn {
+      display: none; margin-top: 8px; padding: 9px 12px; border-radius: 6px;
+      background: #fef2f2; border: 1px solid #dc2626; color: #dc2626; font-size: 13px; font-weight: 600;
     }
 
-    @keyframes ctaPulse {
-      0% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
-      }
-      70% {
-        transform: scale(1.025);
-        box-shadow: 0 0 0 14px rgba(34, 197, 94, 0);
-      }
-      100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-      }
+    @keyframes pulseRing {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { transform: scale(1.03); box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
     }
-
-    @keyframes dotPulse {
+    @keyframes dotBlink {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.3); }
+      50% { opacity: 0.4; transform: scale(1.35); }
+    }
+    @keyframes ringShake {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      86% { transform: rotate(-14deg); }
+      90% { transform: rotate(14deg); }
+      94% { transform: rotate(-10deg); }
+      98% { transform: rotate(10deg); }
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <!-- Top Banner -->
-    <div class="top-banner">
-      <img src="banner-placeholder.png" alt="Product Banner" />
+  <main class="container">
+    <!-- 1. Top Image -->
+    <div class="top-image-box">
+      <img src="banner.jpg" alt="Top Banner" />
     </div>
 
-    <!-- Intro Text -->
-    <p class="intro-text">
-      यहाँ अपना मुख्य परिचय/हेडलाइन टेक्स्ट लिखें। अपनी ज़रूरत के अनुसार कॉपी अपडेट करें।
+    <!-- 2. Text -->
+    <p class="hero-copy">
+      क्या आप भी कई तरह की दवाइयों का सेवन करके थक चुके हैं? यहाँ अपना परिचय टेक्स्ट डालें।
     </p>
 
-    <!-- Animated Order / Call Box -->
-    <section class="call-box">
-      <div class="status-pill">
-        <span class="status-dot"></span>
+    <!-- 3. Animated Call / Order Box -->
+    <section class="order-box">
+      <div class="live-badge">
+        <span class="live-dot"></span>
         <span>हम अभी उपलब्ध हैं</span>
       </div>
+      <h2 class="order-title">डिस्काउंट पर ऑर्डर करने के लिए अभी कॉल करें</h2>
+      <p class="order-sub">ऑर्डर करने के लिए अभी कॉल करें</p>
+      <a class="call-cta" href="tel:+918377089905">
+        <span class="call-icon" aria-hidden="true">📞</span>
+        <span class="call-text">
+          <strong>अभी कॉल करें</strong>
+          <span>+91 8377089905</span>
+        </span>
+      </a>
+      <p class="order-note">कॉल बिल्कुल फ्री है — अभी बात करें</p>
+    </section>
 
-      <h2 class="call-heading">डिस्काउंट पर ऑर्डर करने के लिए अभी कॉल करें</h2>
-      <p class="call-sub">ऑर्डर करने के लिए अभी कॉल करें</p>
-
-      <div class="call-btn-wrap">
-        <a class="call-btn" href="tel:+910000000000">
-          <span class="phone-circle" aria-hidden="true">📞</span>
-          <span class="btn-texts">
-            <span class="btn-label">अभी कॉल करें</span>
-            <span class="btn-number">+91 0000000000</span>
-          </span>
-        </a>
-      </div>
-
-      <p class="call-note">कॉल बिल्कुल फ्री है — अभी बात करें</p>
+    <!-- Form (Google Sheet + 24hr lock + thanks.html redirect) -->
+    <section class="form-box" id="order-form">
+      <form id="leadForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="nameInput">Full Name *</label>
+          <input class="form-control" id="nameInput" name="name" type="text" required minlength="2" placeholder="अपना पूरा नाम लिखें" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="phoneInput">Phone Number (10 digits) *</label>
+          <input class="form-control" id="phoneInput" name="phone" type="tel" inputmode="numeric" required placeholder="9876543210" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" />
+          <div id="dupWarn" class="warn">⚠️ इस नंबर से 24 घंटे के अंदर पहले ही रिक्वेस्ट आ चुकी है।</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="addressInput">Address & Pincode *</label>
+          <input class="form-control" id="addressInput" name="address" type="text" required minlength="5" placeholder="पूरा पता और पिन कोड" />
+        </div>
+        <button class="submit-btn" type="submit">Order Now</button>
+      </form>
     </section>
   </main>
+
+  <script>
+    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxwf1kcusLb1_2yoou9fvGVApW2YIpK9bS0yB4k56hifCnkXxb639vWhoeCR7gAc6GkVQ/exec";
+    const LOCK_MS = 24 * 60 * 60 * 1000;
+
+    function isLocked(phone) {
+      try {
+        const t = parseInt(localStorage.getItem('phone_submit_' + phone) || '', 10);
+        return !isNaN(t) && (Date.now() - t) < LOCK_MS;
+      } catch (e) { return false; }
+    }
+
+    function lockPhone(phone) {
+      try { localStorage.setItem('phone_submit_' + phone, String(Date.now())); } catch (e) {}
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('nameInput').value.trim();
+      const phone10 = document.getElementById('phoneInput').value.replace(/\D/g, '').slice(-10);
+      const address = document.getElementById('addressInput').value.trim();
+      const warn = document.getElementById('dupWarn');
+
+      if (!/^[6-9]\d{9}$/.test(phone10)) {
+        alert('कृपया वैध 10 अंकों का मोबाइल नंबर दर्ज करें।');
+        return;
+      }
+      if (isLocked(phone10)) {
+        if (warn) warn.style.display = 'block';
+        return;
+      }
+
+      lockPhone(phone10);
+      const fd = new FormData();
+      fd.append('name', name);
+      fd.append('phone', '+91 ' + phone10);
+      fd.append('address', address);
+      fd.append('product', 'Horse Power Capsule');
+      fd.append('price', '1499');
+
+      sessionStorage.setItem('order_product', 'Horse Power Capsule');
+      sessionStorage.setItem('order_amount', '1499');
+
+      if (GOOGLE_SHEET_WEBAPP_URL) {
+        try {
+          await Promise.race([
+            fetch(GOOGLE_SHEET_WEBAPP_URL, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true }),
+            new Promise((r) => setTimeout(r, 600))
+          ]);
+        } catch (err) {}
+      }
+
+      window.location.href = 'thanks.html?product=' + encodeURIComponent('Horse Power Capsule') + '&amount=1499';
+    }
+  </script>
 </body>
 </html>
