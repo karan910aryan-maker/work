@@ -1033,6 +1033,127 @@
   margin: 0;
 }
 
+    .reviews-only-wrap {
+  margin: 20px 0 28px;
+}
+
+.reviews-panel {
+  background: #fdf8f2;
+  border: 1px solid #f1e6d8;
+  border-radius: 22px;
+  padding: 20px 16px;
+  color: #1f2937;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.reviews-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.reviews-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #b45309;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.reviews-title {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 900;
+  margin: 0 0 6px;
+  color: #111827;
+}
+
+.reviews-sub {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.reviews-toggle-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid #d6cbbd;
+  background: #ffffff;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.review-card {
+  background: #ffffff;
+  border: 1px solid #efe5d8;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.review-card:last-child {
+  margin-bottom: 0;
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.review-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  color: #374151;
+  font-weight: 800;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+}
+
+.review-name {
+  font-size: 17px;
+  font-weight: 800;
+  font-style: italic;
+  color: #111827;
+}
+
+.review-city {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.review-verified {
+  font-size: 13px;
+  font-weight: 700;
+  color: #15803d;
+  white-space: nowrap;
+}
+
+.review-quote {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #1f2937;
+}
     
     
   </style>
@@ -1506,7 +1627,97 @@
   </div>
 </section>
 
-    
+    <section class="reviews-only-wrap" id="customer-reviews">
+  <div class="reviews-panel">
+    <div class="reviews-header">
+      <div>
+        <div class="reviews-kicker">REAL VOICES / ग्राहक अनुभव</div>
+        <h3 class="reviews-title">लोगों का अपना अनुभव</h3>
+        <p class="reviews-sub">हमारे ग्राहकों द्वारा साझा किए गए अनुभव पढ़ें।</p>
+      </div>
+      <button type="button" class="reviews-toggle-btn" id="reviewsOnlyToggleBtn" aria-label="Pause or resume reviews">❚❚</button>
+    </div>
+
+    <div id="reviewsOnlyList">
+      <article class="review-card">
+        <div class="review-top">
+          <div class="review-user">
+            <div class="review-avatar">RK</div>
+            <div>
+              <div class="review-name">Ram Khelawan</div>
+              <div class="review-city">Unknown</div>
+            </div>
+          </div>
+          <span class="review-verified">✓ सत्यापित</span>
+        </div>
+        <p class="review-quote">“भाई बहुत अच्छी दवा है, मुझे तो सिर्फ 4 दिनों के अंदर ही काफी अच्छा फर्क देखने को मिल गया।”</p>
+      </article>
+
+      <article class="review-card">
+        <div class="review-top">
+          <div class="review-user">
+            <div class="review-avatar">AS</div>
+            <div>
+              <div class="review-name">Amit Sharma</div>
+              <div class="review-city">Lucknow</div>
+            </div>
+          </div>
+          <span class="review-verified">✓ सत्यापित</span>
+        </div>
+        <p class="review-quote">“ऑर्डर जल्दी मिल गया और इस्तेमाल के बाद स्टैमिना व आत्मविश्वास दोनों में सुधार महसूस हुआ।”</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const btn = document.getElementById('reviewsOnlyToggleBtn');
+    const list = document.getElementById('reviewsOnlyList');
+    if (!btn || !list) return;
+
+    const reviewsPool = [
+      { initials: 'VK', name: 'Vikash Kumar', city: 'Ranchi', quote: '“पैकेजिंग साफ थी और सपोर्ट टीम ने सही तरीके से मार्गदर्शन दिया।”' },
+      { initials: 'SP', name: 'Sandeep Patel', city: 'Indore', quote: '“नियमित उपयोग से थकान कम हुई और ओवरऑल परफॉर्मेंस बेहतर लगी।”' },
+      { initials: 'RM', name: 'Rajesh Mishra', city: 'Varanasi', quote: '“डिलेवरी समय पर मिली और अनुभव काफी संतोषजनक रहा।”' }
+    ];
+
+    let idx = 0;
+    let paused = false;
+
+    setInterval(() => {
+      if (paused) return;
+      const item = reviewsPool[idx % reviewsPool.length];
+      idx += 1;
+
+      const article = document.createElement('article');
+      article.className = 'review-card';
+      article.innerHTML = `
+        <div class="review-top">
+          <div class="review-user">
+            <div class="review-avatar">${item.initials}</div>
+            <div>
+              <div class="review-name">${item.name}</div>
+              <div class="review-city">${item.city}</div>
+            </div>
+          </div>
+          <span class="review-verified">✓ सत्यापित</span>
+        </div>
+        <p class="review-quote">${item.quote}</p>
+      `;
+
+      list.prepend(article);
+      while (list.children.length > 3) {
+        list.removeChild(list.lastElementChild);
+      }
+    }, 5500);
+
+    btn.addEventListener('click', () => {
+      paused = !paused;
+      btn.textContent = paused ? '▶' : '❚❚';
+    });
+  })();
+</script>
     
    
     
