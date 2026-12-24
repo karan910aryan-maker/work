@@ -1250,6 +1250,255 @@
   margin-top: 4px;
 }
 
+    .doctors-widget {
+  background: linear-gradient(180deg, #1b7868 0%, #0d2b45 100%);
+  border-radius: 24px;
+  padding: 20px 16px;
+  margin: 18px 0 26px;
+  color: #ffffff;
+  box-shadow: 0 16px 34px rgba(13, 43, 69, 0.28);
+}
+
+.doc-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.doc-online-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doc-green-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: docPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes docPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.5; }
+}
+
+.doc-active-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.doc-active-card.is-switching {
+  opacity: 0.25;
+  transform: translateY(4px);
+}
+
+.doc-avatar-wrap {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+}
+
+.doc-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  background: #1f2937;
+}
+
+.doc-ring-dot {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #0f3d4c;
+}
+
+.doc-active-name {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.doc-active-status {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #bbf7d0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.doc-call-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(90deg, #15803d, #22c55e);
+  box-shadow: 0 10px 24px rgba(34, 197, 94, 0.35);
+  margin-bottom: 18px;
+}
+
+.doc-phone-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.doc-call-number {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.doc-call-sub {
+  font-size: 13px;
+  color: #dcfce7;
+  margin-top: 2px;
+}
+
+.doc-busy-heading {
+  text-align: center;
+  font-size: 13px;
+  color: #cbd5e1;
+  margin: 0 0 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.doc-busy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.doc-busy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.doc-busy-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.doc-mini-avatar-wrap {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.doc-mini-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1f2937;
+}
+
+.doc-busy-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid #13394a;
+}
+
+.doc-busy-name {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.doc-busy-patient {
+  font-size: 12px;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doc-busy-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+}
+
+.doc-bars i {
+  display: block;
+  width: 3px;
+  height: 8px;
+  border-radius: 999px;
+  background: #34d399;
+  animation: docBar 0.9s ease-in-out infinite;
+}
+
+.doc-bars i:nth-child(2) { height: 15px; animation-delay: 0.2s; }
+.doc-bars i:nth-child(3) { height: 11px; animation-delay: 0.4s; }
+
+@keyframes docBar {
+  0%, 100% { height: 5px; }
+  50% { height: 16px; }
+}
+
+.doc-footer-count {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #bbf7d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
     
 
     
@@ -1830,6 +2079,123 @@
   </a>
 </section>
    
+   <section class="doctors-widget" id="doctorsWidget">
+  <div class="doc-top-bar">
+    <span class="doc-online-label">
+      <span class="doc-green-dot"></span>
+      <span>हमारे डॉक्टर अभी ऑनलाइन हैं</span>
+    </span>
+    <span>+</span>
+  </div>
+
+  <div class="doc-active-card" id="docActiveCard">
+    <div class="doc-avatar-wrap">
+      <img id="docActiveImg" src="doc-anil.webp" alt="डॉ. अनिल" onerror="this.style.display='none'" />
+      <span class="doc-ring-dot"></span>
+    </div>
+    <div>
+      <div class="doc-active-name" id="docActiveName">डॉ. अनिल</div>
+      <div class="doc-active-status">
+        <span class="doc-green-dot"></span>
+        <span>अभी उपलब्ध · आपकी कॉल का इंतज़ार</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="doc-call-btn" id="docCallLink" href="tel:+918377089905">
+    <span class="doc-phone-badge" aria-hidden="true">📞</span>
+    <span>
+      <span class="doc-call-number" id="docCallNumber">Call-8377089905</span>
+      <span class="doc-call-sub" id="docCallSub">डॉ. अनिल से फ़्री बात करें</span>
+    </span>
+  </a>
+
+  <div class="doc-busy-heading">अन्य डॉक्टर अभी व्यस्त हैं</div>
+
+  <div class="doc-busy-list" id="docBusyList"></div>
+
+  <div class="doc-footer-count">
+    <span class="doc-green-dot"></span>
+    <span id="docOnlineCount">6 डॉक्टर ऑनलाइन</span>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const doctors = [
+      { name: 'डॉ. अनिल', phone: '8377089905', img: 'doc-anil.webp', patient: 'सुनीता रानी', sec: 22 },
+      { name: 'डॉ. रिया', phone: '8377089906', img: 'doc-riya.webp', patient: 'राहुल मेहता', sec: 18 },
+      { name: 'डॉ. प्रिंस', phone: '8377089907', img: 'doc-prince.webp', patient: 'दीपक जोशी', sec: 3 },
+      { name: 'डॉ. प्रिया मैम', phone: '8377089908', img: 'doc-priya.webp', patient: 'कविता देवी', sec: 13 },
+      { name: 'डॉ. पंकज', phone: '8377089909', img: 'doc-pankaj.webp', patient: 'विकास सिंह', sec: 8 },
+      { name: 'रजनी मैम', phone: '8377089910', img: 'doc-rajni.webp', patient: 'अमित वर्मा', sec: 19 }
+    ];
+
+    let activeIndex = 0;
+    const card = document.getElementById('docActiveCard');
+    const imgEl = document.getElementById('docActiveImg');
+    const nameEl = document.getElementById('docActiveName');
+    const linkEl = document.getElementById('docCallLink');
+    const numEl = document.getElementById('docCallNumber');
+    const subEl = document.getElementById('docCallSub');
+    const listEl = document.getElementById('docBusyList');
+    const countEl = document.getElementById('docOnlineCount');
+
+    const fmtSec = (s) => `0:${String(s % 60).padStart(2, '0')}`;
+
+    function render() {
+      const active = doctors[activeIndex];
+      if (card) card.classList.add('is-switching');
+
+      setTimeout(() => {
+        if (imgEl) {
+          imgEl.style.display = '';
+          imgEl.src = active.img;
+          imgEl.alt = active.name;
+        }
+        if (nameEl) nameEl.textContent = active.name;
+        if (linkEl) linkEl.href = `tel:+91${active.phone}`;
+        if (numEl) numEl.textContent = `Call-${active.phone}`;
+        if (subEl) subEl.textContent = `${active.name} से फ़्री बात करें`;
+        if (card) card.classList.remove('is-switching');
+      }, 180);
+
+      if (listEl) {
+        const busyDocs = doctors.filter((_, idx) => idx !== activeIndex).slice(0, 5);
+        listEl.innerHTML = busyDocs.map((d) => `
+          <div class="doc-busy-row">
+            <div class="doc-busy-left">
+              <div class="doc-mini-avatar-wrap">
+                <img src="${d.img}" alt="${d.name}" onerror="this.style.display='none'" />
+                <span class="doc-busy-dot"></span>
+              </div>
+              <div style="min-width:0;">
+                <div class="doc-busy-name">${d.name}</div>
+                <div class="doc-busy-patient">बात कर रहे हैं: ${d.patient}</div>
+              </div>
+            </div>
+            <div class="doc-busy-right">
+              <span class="doc-bars"><i></i><i></i><i></i></span>
+              <span>${fmtSec(d.sec)}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (countEl) countEl.textContent = `${doctors.length} डॉक्टर ऑनलाइन`;
+    }
+
+    render();
+
+    setInterval(() => {
+      doctors.forEach((d) => { d.sec += 1; });
+      activeIndex = (activeIndex + 1) % doctors.length;
+      render();
+    }, 3500);
+  })();
+</script>
+
+
     
     
     <!-- Form (Google Sheet + 24hr lock + thanks.html redirect) -->
