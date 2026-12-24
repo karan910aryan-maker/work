@@ -593,6 +593,150 @@
   margin: 0 4px 16px;
 }
 
+  .audio-card {
+  background: linear-gradient(180deg, #16283a 0%, #0d1a26 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 18px 16px;
+  margin: 16px 0 22px;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+}
+
+.audio-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.audio-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.audio-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e11d48;
+}
+
+.audio-tag {
+  background: rgba(255, 255, 255, 0.12);
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.audio-stage {
+  display: grid;
+  grid-template-columns: 76px 1fr 76px;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+}
+
+.audio-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 6px;
+  display: block;
+  border: 2px solid #38bdf8;
+}
+
+.audio-avatar-blur {
+  background: radial-gradient(circle at 30% 30%, #f59e0b, #ec4899, #6366f1);
+  filter: blur(1.5px);
+}
+
+.audio-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.audio-role {
+  font-size: 11px;
+  color: #94a3b8;
+  letter-spacing: 0.6px;
+  margin-top: 2px;
+}
+
+.audio-bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  margin-bottom: 12px;
+}
+
+.audio-bars span {
+  width: 4px;
+  height: 10px;
+  border-radius: 999px;
+  background: #2dd4bf;
+  transition: height 0.2s ease;
+}
+
+.audio-card.is-playing .audio-bars span {
+  animation: wavePulse 0.9s ease-in-out infinite;
+}
+
+.audio-bars span:nth-child(2n) { animation-delay: 0.15s; height: 18px; }
+.audio-bars span:nth-child(3n) { animation-delay: 0.3s; height: 24px; }
+
+@keyframes wavePulse {
+  0%, 100% { height: 8px; }
+  50% { height: 26px; }
+}
+
+.audio-play-btn {
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: #2dd4bf;
+  color: #062826;
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  box-shadow: 0 8px 20px rgba(45, 212, 191, 0.35);
+}
+
+.audio-seek {
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.audio-time {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.audio-footer-note {
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #e2e8f0;
+}
     
   </style>
 </head>
@@ -790,6 +934,102 @@
   </p>
 </section>
 
+    <section class="audio-card" id="drAudioCard">
+  <div class="audio-top">
+    <div class="audio-live">
+      <span class="audio-dot"></span>
+      <span>Dr Recording</span>
+    </div>
+    <span class="audio-tag">Call Recording</span>
+  </div>
+
+  <div class="audio-stage">
+    <div>
+      <img src="doctor-avatar.webp" alt="Dr Rajesh" class="audio-avatar" onerror="this.style.display='none'" />
+      <div class="audio-name">Dr Rajesh</div>
+      <div class="audio-role">DOCTOR</div>
+    </div>
+
+    <div>
+      <div class="audio-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <button type="button" class="audio-play-btn" id="audioToggleBtn" aria-label="Play or Pause recording">
+        ▶
+      </button>
+
+      <input type="range" id="audioSeek" class="audio-seek" min="0" max="100" value="0" step="0.1" />
+      <div class="audio-time" id="audioTime">0:00 / 0:00</div>
+    </div>
+
+    <div>
+      <div class="audio-avatar audio-avatar-blur" aria-hidden="true"></div>
+      <div class="audio-name">गोपनीय</div>
+      <div class="audio-role">PATIENT</div>
+    </div>
+  </div>
+
+  <audio id="callAudio" preload="metadata" src="call-recording.mp3"></audio>
+
+  <div class="audio-footer-note">
+    गोपनीयता के कारण नाम और जानकारी गुप्त रखी गई है
+  </div>
+</section>
+
+<script>
+  (function () {
+    const audio = document.getElementById('callAudio');
+    const btn = document.getElementById('audioToggleBtn');
+    const seek = document.getElementById('audioSeek');
+    const timeEl = document.getElementById('audioTime');
+    const card = document.getElementById('drAudioCard');
+    if (!audio || !btn || !seek || !timeEl || !card) return;
+
+    const fmt = (sec) => {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    };
+
+    audio.addEventListener('loadedmetadata', () => {
+      seek.max = audio.duration || 100;
+      timeEl.textContent = `0:00 / ${fmt(audio.duration)}`;
+    });
+
+    btn.addEventListener('click', async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          btn.textContent = '❚❚';
+          card.classList.add('is-playing');
+        } catch (_) {}
+      } else {
+        audio.pause();
+        btn.textContent = '▶';
+        card.classList.remove('is-playing');
+      }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      seek.value = audio.currentTime || 0;
+      timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+    });
+
+    seek.addEventListener('input', () => {
+      audio.currentTime = Number(seek.value);
+    });
+
+    audio.addEventListener('ended', () => {
+      btn.textContent = '▶';
+      card.classList.remove('is-playing');
+      seek.value = 0;
+    });
+  })();
+</script>
+    
     
     
     <!-- Form (Google Sheet + 24hr lock + thanks.html redirect) -->
