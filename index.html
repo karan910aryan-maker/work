@@ -80,6 +80,22 @@
       margin-bottom: 18px;
     }
 
+.circle-media-wrap {
+  width: 240px;
+  height: 240px;
+  margin: 18px auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #111827;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+.circle-media-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+    
     .live-badge {
       display: inline-flex;
       align-items: center;
@@ -204,6 +220,10 @@
       </a>
       <p class="order-note">कॉल बिल्कुल फ्री है — अभी बात करें</p>
     </section>
+
+    <div class="circle-media-wrap">
+  <img src="circle-image.webp" alt="Product Visual" onerror="this.style.display='none'" />
+</div>
 
     <!-- Form (Google Sheet + 24hr lock + thanks.html redirect) -->
     <section class="form-box" id="order-form">
