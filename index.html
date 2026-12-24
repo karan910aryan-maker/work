@@ -2199,24 +2199,7 @@
     
     
     <!-- Form (Google Sheet + 24hr lock + thanks.html redirect) -->
-    <section class="form-box" id="order-form">
-      <form id="leadForm" onsubmit="handleFormSubmit(event)">
-        <div class="form-group">
-          <label class="form-label" for="nameInput">Full Name *</label>
-          <input class="form-control" id="nameInput" name="name" type="text" required minlength="2" placeholder="अपना पूरा नाम लिखें" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="phoneInput">Phone Number (10 digits) *</label>
-          <input class="form-control" id="phoneInput" name="phone" type="tel" inputmode="numeric" required placeholder="9876543210" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" />
-          <div id="dupWarn" class="warn">⚠️ इस नंबर से 24 घंटे के अंदर पहले ही रिक्वेस्ट आ चुकी है।</div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="addressInput">Address & Pincode *</label>
-          <input class="form-control" id="addressInput" name="address" type="text" required minlength="5" placeholder="पूरा पता और पिन कोड" />
-        </div>
-        <button class="submit-btn" type="submit">Order Now</button>
-      </form>
-    </section>
+    
   </main>
 
   <script>
