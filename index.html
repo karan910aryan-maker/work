@@ -150,6 +150,29 @@
     .call-text span { display: block; font-size: 15px; margin-top: 3px; }
     .order-note { margin-top: 16px; font-size: 14px; color: #a7f3d0; }
 
+.fact-headline {
+  margin: 18px 4px 12px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #111827;
+  text-align: left;
+}
+
+.full-banner-wrap {
+  width: 100%;
+  margin: 8px 0 18px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+.full-banner-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+    
     /* Lead / Order Form */
     .form-box {
       background: #1a1a1a;
@@ -225,6 +248,14 @@
   <img src="circle-image.webp" alt="Product Visual" onerror="this.style.display='none'" />
 </div>
 
+<h2 class="fact-headline">
+  क्या आप जानते हैं- आप 15 दिनों में, लिंग का आकार कम से कम 7 सेंटीमीटर तक बढ़ा सकते है।
+</h2>
+
+<div class="full-banner-wrap">
+  <img src="horse-capsule-banner.webp" alt="Product Offer Banner" onerror="this.style.display='none'" />
+</div>
+    
     <!-- Form (Google Sheet + 24hr lock + thanks.html redirect) -->
     <section class="form-box" id="order-form">
       <form id="leadForm" onsubmit="handleFormSubmit(event)">
