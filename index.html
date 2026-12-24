@@ -172,6 +172,120 @@
   height: auto;
   display: block;
 }
+
+.herbs-copy {
+  margin: 16px 4px 18px;
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: #111827;
+}
+
+.herbs-showcase {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 12px auto 24px;
+  padding: 20px 10px 14px;
+  text-align: center;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.herbs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #86efac;
+  color: #065f46;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.orbit-stage {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  height: 390px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-ring {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  border: 2px dashed #cbd5e1;
+  pointer-events: none;
+}
+
+.orbit-rotator {
+  position: absolute;
+  inset: 0;
+  animation: orbitSpin 22s linear infinite;
+  pointer-events: none;
+}
+
+.orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-155px) rotate(calc(-1 * var(--angle)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.orbit-node {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+  animation: counterSpin 22s linear infinite;
+}
+
+.orbit-label {
+  background: #ffffff;
+  color: #111827;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  white-space: nowrap;
+  animation: counterSpin 22s linear infinite;
+}
+
+.product-center-png {
+  position: relative;
+  z-index: 3;
+  width: 155px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.28));
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes counterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
     
     /* Lead / Order Form */
     .form-box {
@@ -255,6 +369,55 @@
 <div class="full-banner-wrap">
   <img src="product 1.webp" alt="Product Offer Banner" onerror="this.style.display='none'" />
 </div>
+
+<p class="herbs-copy">
+  क्या बचपन की गलतियों की वजह से आपका लिंग भी छोटा और पतला रह गया है? तो आप बिल्कुल सही जगह पर आए है। हमने Horse Capsule नाम की ऐसी औषधि तैयार की है जो हर प्रकार की रोगों को ठीक करने में कारगर है, इसमें अश्वगंधा चूर्ण, शिलाजीत, कोच बीज, सीसम ऑयल जैसे तत्व शामिल है जो की पूरी तरह से आयुर्वेदिक है।
+</p>
+
+<section class="herbs-showcase">
+  <div class="herbs-pill">
+    <span>●</span>
+    <span>6 शक्तिशाली जड़ी-बूटियाँ</span>
+  </div>
+
+  <div class="orbit-stage">
+    <div class="orbit-ring" aria-hidden="true"></div>
+
+    <div class="orbit-rotator">
+      <div class="orbit-item" style="--angle: 0deg;">
+        <div class="orbit-node" style="background:#111827;">★</div>
+        <span class="orbit-label">शिलाजीत</span>
+      </div>
+      <div class="orbit-item" style="--angle: 60deg;">
+        <div class="orbit-node" style="background:#ca8a04;">◉</div>
+        <span class="orbit-label">सफ़ेद मूसली</span>
+      </div>
+      <div class="orbit-item" style="--angle: 120deg;">
+        <div class="orbit-node" style="background:#6d28d9;">💧</div>
+        <span class="orbit-label">कोंच बीज</span>
+      </div>
+      <div class="orbit-item" style="--angle: 180deg;">
+        <div class="orbit-node" style="background:#92400e;">🌰</div>
+        <span class="orbit-label">सीसम ऑयल</span>
+      </div>
+      <div class="orbit-item" style="--angle: 240deg;">
+        <div class="orbit-node" style="background:#15803d;">🌿</div>
+        <span class="orbit-label">अश्वगंधा</span>
+      </div>
+      <div class="orbit-item" style="--angle: 300deg;">
+        <div class="orbit-node" style="background:#0f766e;">🌱</div>
+        <span class="orbit-label">शतावरी</span>
+      </div>
+    </div>
+
+    <img
+      src="product 1.webp"
+      alt="Horse Capsule"
+      class="product-center-png"
+      onerror="this.style.display='none'"
+    />
+  </div>
+</section>
     
     <!-- Form (Google Sheet + 24hr lock + thanks.html redirect) -->
     <section class="form-box" id="order-form">
