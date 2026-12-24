@@ -737,6 +737,167 @@
   font-size: 13px;
   color: #e2e8f0;
 }
+
+.order-form-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 20px 16px;
+  margin: 18px 0 26px;
+  color: #111827;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.order-form-heading {
+  font-size: 24px;
+  font-weight: 900;
+  margin: 0 0 4px;
+  color: #111827;
+}
+
+.order-form-sub {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 18px;
+}
+
+.of-group {
+  margin-bottom: 14px;
+}
+
+.of-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.of-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.of-label span {
+  color: #dc2626;
+}
+
+.of-input,
+.of-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid #d1d5db;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-size: 16px;
+  color: #111827;
+  background: #f9fafb;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.of-input:focus,
+.of-textarea:focus {
+  border-color: #059669;
+  background: #ffffff;
+}
+
+.of-textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.of-warn {
+  display: none;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pay-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+  margin: 16px 0 10px;
+}
+
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pay-option {
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 12px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pay-option.active {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.pay-option strong {
+  display: block;
+  font-size: 15px;
+  color: #111827;
+}
+
+.pay-option small {
+  display: block;
+  font-size: 13px;
+  color: #4b5563;
+  margin-top: 2px;
+}
+
+.pay-save {
+  color: #059669 !important;
+  font-weight: 800;
+}
+
+.pay-total-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px 16px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.of-submit-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-size: 19px;
+  font-weight: 900;
+  color: #111827;
+  cursor: pointer;
+  background: linear-gradient(270deg, #fbbf24, #f97316, #fb7185, #fbbf24);
+  background-size: 300% 300%;
+  animation: orderBtnGradient 3.2s ease infinite;
+  box-shadow: 0 10px 22px rgba(249, 115, 22, 0.35);
+}
+
+.of-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
     
   </style>
 </head>
@@ -1030,6 +1191,157 @@
   })();
 </script>
     
+    <section class="order-form-card" id="order-form">
+  <h2 class="order-form-heading">Order Now – Fast Delivery</h2>
+  <p class="order-form-sub">Fill your details, our team will call you shortly.</p>
+
+  <form id="vatsayanOrderForm" onsubmit="submitVatsayanOrder(event)">
+    <div class="of-group">
+      <label class="of-label" for="ofFullName">FULL NAME <span>*</span></label>
+      <input class="of-input" id="ofFullName" name="fullName" type="text" required minlength="2" placeholder="अपना पूरा नाम लिखें" />
+    </div>
+
+    <div class="of-row-2">
+      <div class="of-group">
+        <label class="of-label" for="ofAge">AGE <span>*</span></label>
+        <input class="of-input" id="ofAge" name="age" type="number" min="18" max="99" required placeholder="उम्र (साल)" />
+      </div>
+
+      <div class="of-group">
+        <label class="of-label" for="ofWeight">WEIGHT <span>*</span></label>
+        <input class="of-input" id="ofWeight" name="weight" type="number" min="30" max="200" required placeholder="वजन (KG)" />
+      </div>
+    </div>
+
+    <div class="of-group">
+      <label class="of-label" for="ofPhone">PHONE NUMBER <span>*</span></label>
+      <input class="of-input" id="ofPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर" />
+      <div class="of-warn" id="ofDupWarn">⚠️ इस नंबर से 24 घंटे के अंदर पहले ही रिक्वेस्ट आ चुकी है।</div>
+    </div>
+
+    <div class="of-group">
+      <label class="of-label" for="ofAddress">ADDRESS <span>*</span></label>
+      <textarea class="of-textarea" id="ofAddress" name="address" required minlength="5" placeholder="मकान नंबर, गली, एरिया, शहर"></textarea>
+    </div>
+
+    <div class="of-group">
+      <label class="of-label" for="ofPincode">PINCODE <span>*</span></label>
+      <input class="of-input" id="ofPincode" name="pincode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6 अंकों का पिनकोड" />
+    </div>
+
+    <div class="pay-title">Payment Method</div>
+    <div class="pay-grid">
+      <button type="button" class="pay-option active" id="payPrepaidBtn" onclick="selectPaymentMode('prepaid')">
+        <strong>Online Payment</strong>
+        <small>प्रीपेड · ₹1499</small>
+        <small class="pay-save">Save ₹201</small>
+      </button>
+
+      <button type="button" class="pay-option" id="payCodBtn" onclick="selectPaymentMode('cod')">
+        <strong>Cash on Delivery</strong>
+        <small>COD · ₹1700</small>
+      </button>
+    </div>
+
+    <div class="pay-total-bar">
+      <span>Total Payable</span>
+      <span id="ofTotalAmount">₹1499</span>
+    </div>
+
+    <button class="of-submit-btn" type="submit" id="ofSubmitBtn">Order Now</button>
+  </form>
+</section>
+
+<script>
+  (function () {
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfvcbxwf1kcusLb1_2veou9FyVgVAoW2YIZk9bS0vB4A5ShI1fCnkXxb639VWhce6/exec';
+    let paymentMode = 'prepaid';
+
+    window.selectPaymentMode = function (mode) {
+      paymentMode = mode;
+      const prepaidBtn = document.getElementById('payPrepaidBtn');
+      const codBtn = document.getElementById('payCodBtn');
+      const totalEl = document.getElementById('ofTotalAmount');
+      if (mode === 'cod') {
+        codBtn?.classList.add('active');
+        prepaidBtn?.classList.remove('active');
+        if (totalEl) totalEl.textContent = '₹1700';
+      } else {
+        prepaidBtn?.classList.add('active');
+        codBtn?.classList.remove('active');
+        if (totalEl) totalEl.textContent = '₹1499';
+      }
+    };
+
+    window.submitVatsayanOrder = async function (e) {
+      e.preventDefault();
+      const phoneEl = document.getElementById('ofPhone');
+      const warnEl = document.getElementById('ofDupWarn');
+      const submitBtn = document.getElementById('ofSubmitBtn');
+      const phone = (phoneEl?.value || '').replace(/\D/g, '').slice(-10);
+
+      if (phone.length !== 10) {
+        alert('कृपया सही 10 अंकों का मोबाइल नंबर डालें।');
+        return;
+      }
+
+      const lockKey = 'vs_lock_' + phone;
+      const lastTs = Number(localStorage.getItem(lockKey) || 0);
+      const dayMs = 24 * 60 * 60 * 1000;
+      if (lastTs && Date.now() - lastTs < dayMs) {
+        if (warnEl) warnEl.style.display = 'block';
+        return;
+      }
+      if (warnEl) warnEl.style.display = 'none';
+
+      const payload = {
+        fullName: document.getElementById('ofFullName')?.value.trim() || '',
+        age: document.getElementById('ofAge')?.value.trim() || '',
+        weight: document.getElementById('ofWeight')?.value.trim() || '',
+        phone: "'" + phone,
+        address: document.getElementById('ofAddress')?.value.trim() || '',
+        pincode: document.getElementById('ofPincode')?.value.trim() || '',
+        paymentMethod: paymentMode === 'cod' ? 'COD' : 'Online Payment',
+        price: paymentMode === 'cod' ? 1700 : 1499,
+        product: 'Horse Capsule - Sex Booster',
+        source: window.location.href
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      try {
+        await fetch(SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {}
+
+      localStorage.setItem(lockKey, String(Date.now()));
+
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', {
+          value: payload.price,
+          currency: 'INR',
+          content_name: payload.product
+        });
+      }
+
+      const params = new URLSearchParams({
+        name: payload.fullName,
+        price: String(payload.price),
+        product: payload.product,
+        payment: payload.paymentMethod
+      });
+      window.location.href = 'thanks.html?' + params.toString();
+    };
+  })();
+</script>
+
     
     
     <!-- Form (Google Sheet + 24hr lock + thanks.html redirect) -->
